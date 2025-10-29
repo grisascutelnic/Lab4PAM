@@ -1,52 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../screens/home_controller.dart';
 
-class CategorySelector extends StatefulWidget {
-  const CategorySelector({super.key});
+class CategorySelector extends StatelessWidget {
+  CategorySelector({super.key});
 
-  @override
-  _CategorySelectorState createState() => _CategorySelectorState();
-}
-
-class _CategorySelectorState extends State<CategorySelector> {
-  final List<String> categories = ['All', 'Indian', 'Italian', 'Asian', 'Chinese'];
-  int selectedIndex = 0;
+  final HomeController controller = Get.find<HomeController>();
   static const Color activeGreen = Color(0xFF129575);
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 35,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: categories.length,
-        itemBuilder: (context, index) {
-          final bool selected = index == selectedIndex;
+    return Obx(() {
+      if (controller.categories.isEmpty) {
+        return const SizedBox(); // sau CircularProgressIndicator dacă vrei
+      }
 
-          return GestureDetector(
-            onTap: () {
-              setState(() {
-                selectedIndex = index;
-              });
-            },
-            child: Container(
-              alignment: Alignment.center,
-              margin: const EdgeInsets.only(right: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              decoration: BoxDecoration(
-                color: selected ? activeGreen : Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                categories[index],
-                style: TextStyle(
-                  color: selected ? Colors.white : activeGreen,
-                  fontWeight: FontWeight.bold,
+      return SizedBox(
+        height: 35,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: controller.categories.length,
+          itemBuilder: (context, index) {
+            final bool selected = controller.selectedCategory.value == index;
+
+            return GestureDetector(
+              onTap: () {
+                controller.selectedCategory.value = index;
+              },
+              child: Container(
+                alignment: Alignment.center,
+                margin: const EdgeInsets.only(right: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                decoration: BoxDecoration(
+                  color: selected ? activeGreen : Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  controller.categories[index],
+                  style: TextStyle(
+                    color: selected ? Colors.white : activeGreen,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-            ),
-          );
-        },
-      ),
-    );
+            );
+          },
+        ),
+      );
+    });
   }
 }

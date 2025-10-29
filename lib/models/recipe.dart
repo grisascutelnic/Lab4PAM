@@ -1,7 +1,8 @@
+// recipe.dart
 class Recipe {
   final String title;
   final String image;
-  final int time; // minutes
+  final int time;
   final double rating;
   final String author;
 
@@ -12,4 +13,14 @@ class Recipe {
     required this.rating,
     required this.author,
   });
+
+  factory Recipe.fromJson(Map<String, dynamic> json) {
+    return Recipe(
+      title: json['title'],
+      image: json['image'],
+      time: json['time'],
+      rating: (json['rating'] as num).toDouble(),
+      author: json['author'],
+    );
+  }
 }

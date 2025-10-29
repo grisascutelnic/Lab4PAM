@@ -8,4 +8,12 @@ class Ingredient {
     required this.imagePath,
     required this.quantity,
   });
+
+  factory Ingredient.fromJson(Map<String, dynamic> json) {
+    return Ingredient(
+      title: json['title'],
+      imagePath: json['imagePath'],
+      quantity: json['quantity'],
+    );
+  }
 }
