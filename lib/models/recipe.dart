@@ -14,6 +14,7 @@ class Recipe {
     required this.author,
   });
 
+  // conversia datelor brute JSON în obiecte de tip Dart
   factory Recipe.fromJson(Map<String, dynamic> json) {
     return Recipe(
       title: json['title'],

@@ -9,6 +9,7 @@ import '../widgets/search_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   final HomeController controller = Get.put(HomeController());
+  //se instantiaza controller
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class HomeScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(left: 30, right: 30, top: 40),
           child: Obx(() {
-            if (controller.isLoading.value) {
+            if (controller.isLoading.value) { //se asteapta incarcarea jsonului
               return const Center(child: CircularProgressIndicator());
             }
 
@@ -38,6 +39,7 @@ class HomeScreen extends StatelessWidget {
                     clipBehavior: Clip.none,
                     padding: EdgeInsets.only(top: 50),
                     itemCount: controller.recipes.length,
+                    // datele JSON sunt deja obiecte Dart și sunt trimise către widgeturi pentru afișare
                     itemBuilder: (context, index) {
                       return RecipeCard(recipe: controller.recipes[index]);
                     },
