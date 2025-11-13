@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../domain/models/new_recipe.dart';
 import '../domain/models/recipe.dart';
+import '../domain/usecases/get_recipe_Details.dart';
 import '../presentation/screens/recipe_detail_page.dart';
 
 class RecipeCard extends StatelessWidget {

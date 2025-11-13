@@ -1,28 +1,32 @@
 import 'package:get/get.dart';
+import '../../data/feed_repository.dart';
+import '../../data/feed_repository_impl.dart';
+import '../../domain/models/new_recipe.dart';
 import '../../domain/models/ingredient.dart';
-import '../../domain/usecases/get_recipe_Details.dart';
 
 class IngredientController extends GetxController {
-  final GetRecipeDetailsUseCase getRecipeDetailsUseCase;
-  final int recipeId;
-
-  IngredientController({required this.getRecipeDetailsUseCase, required this.recipeId});
-
-  var isLoading = true.obs;
   var ingredients = <Ingredient>[].obs;
+  var isLoading = true.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-    fetchIngredients();
-  }
+  final FeedRepository repository = FeedRepositoryImpl();
 
-  void fetchIngredients() async {
+  Future<void> loadIngredients(NewRecipe recipe) async {
     try {
-      isLoading.value = true;
-      ingredients.value = await getRecipeDetailsUseCase(recipeId);
+      isLoading(true);
+
+      // API returnează un MAP, nu o LISTĂ!
+      final Map<String, dynamic> data =
+      await repository.getRecipeDetails(recipe.id);
+
+      // Extragem doar lista de ingrediente
+      ingredients.value = (data["ingredients"] as List)
+          .map((e) => Ingredient.fromJson(e))
+          .toList();
+
+    } catch (e) {
+      print("Error loading ingredients: $e");
     } finally {
-      isLoading.value = false;
+      isLoading(false);
     }
   }
 }

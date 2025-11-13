@@ -16,7 +16,7 @@ class NewRecipeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const double cardWidth = 251;
     const double cardHeight = 95;
-    const double imageSize = 80; // 👈 IMAGINE ROTUNDĂ 80PX, CA ÎN DESIGN
+    const double imageSize = 80;
 
     return GestureDetector(
       onTap: () {
@@ -39,33 +39,37 @@ class NewRecipeCard extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
-                  BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 0)),
+                  BoxShadow(color: Colors.black12, blurRadius: 6),
                 ],
               ),
-              padding: const EdgeInsets.only(left: 12, right: 8, top: 12, bottom: 8),
+              padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     truncateTitle(recipe.name, 17),
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.grey.shade600),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: Colors.grey.shade600,
+                    ),
                   ),
 
-                  // ⭐ stele
                   Row(
                     children: List.generate(5, (index) {
                       return Icon(
                         Icons.star,
                         size: 14,
-                        color: index < recipe.rating ? Color(0xFFFFAD30) : Colors.grey.shade300,
+                        color: index < recipe.rating
+                            ? Color(0xFFFFAD30)
+                            : Colors.grey.shade300,
                       );
                     }),
                   ),
 
                   Row(
                     children: [
-                      // 👤 autor
                       Row(
                         children: [
                           ClipOval(
@@ -86,10 +90,9 @@ class NewRecipeCard extends StatelessWidget {
 
                       Spacer(),
 
-                      // ⏱ timp
                       Row(
                         children: [
-                          Image.asset('assets/images/time_icon.png', width: 17, height: 17),
+                          Image.asset('assets/images/time_icon.png', width: 17),
                           SizedBox(width: 4),
                           Text(
                             recipe.time,
@@ -103,7 +106,6 @@ class NewRecipeCard extends StatelessWidget {
               ),
             ),
 
-            // 🔥 IMAGINEA ROTUNDĂ DIN DREAPTA
             Positioned(
               top: -imageSize / 2,
               right: -10,

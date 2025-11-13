@@ -32,7 +32,6 @@ class HomeController extends GetxController {
       isLoading.value = true;
       final result = await repository.getFeed();
 
-      // Atribuim listele RxList pentru actualizare UI
       recipes.value = result['recipes'] as List<Recipe>;
       newRecipes.value = result['newRecipes'] as List<NewRecipe>;
     } catch (e) {
@@ -42,9 +41,7 @@ class HomeController extends GetxController {
     }
   }
 
-  // Exemplu de încărcare categorii
   void loadCategories() {
-    // Aici poți pune categorii reale sau să le iei din API
     categories.value = ['All', 'Vegan', 'Dessert', 'Breakfast', 'Dinner'];
   }
 }

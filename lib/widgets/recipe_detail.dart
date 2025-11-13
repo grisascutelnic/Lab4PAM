@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../domain/models/new_recipe.dart';
+import '../../domain/models/new_recipe.dart';
 
 class RecipeDetail extends StatelessWidget {
   final NewRecipe recipe;
@@ -17,13 +17,12 @@ class RecipeDetail extends StatelessWidget {
         children: [
           Stack(
             children: [
-              // Imagine principală cu efect de întunecare
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Stack(
                   children: [
-                    Image.asset(
-                      'assets/images/spicy_chicken_burger.png',
+                    Image.network(
+                      recipe.image,
                       width: 365,
                       height: 150,
                       fit: BoxFit.cover,
@@ -47,14 +46,14 @@ class RecipeDetail extends StatelessWidget {
                 ),
               ),
 
-              // Rating sus dreapta
+              // Rating
               Positioned(
                 top: 8,
                 right: 8,
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                   decoration: BoxDecoration(
-                    color: Color(0xFFFFE1B3), // background galben pal
+                    color: Color(0xFFFFE1B3),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -62,7 +61,7 @@ class RecipeDetail extends StatelessWidget {
                       Icon(Icons.star, size: 13, color: Color(0xFFFFAD30)),
                       SizedBox(width: 4),
                       Text(
-                        '4.0',
+                        recipe.rating.toString(),
                         style: TextStyle(
                           color: Colors.black,
                           fontSize: 12,
@@ -73,29 +72,22 @@ class RecipeDetail extends StatelessWidget {
                 ),
               ),
 
-
-              // Timp și salvare jos dreapta
+              // Timp + Save
               Positioned(
                 bottom: 8,
                 right: 8,
                 child: Row(
                   children: [
-                    Image.asset(
-                      'assets/images/time_icon.png',
-                      width: 17,
-                      height: 17,
-                    ),
+                    Icon(Icons.watch_later_outlined,
+                        size: 17, color: Colors.white),
                     SizedBox(width: 4),
                     Text(
-                      '15 mins',
+                      recipe.time,
                       style: TextStyle(fontSize: 12, color: Colors.white),
                     ),
                     SizedBox(width: 12),
-                    Image.asset(
-                      'assets/images/save_icon.png',
-                      width: 24,
-                      height: 24,
-                    ),
+                    Icon(Icons.bookmark_border,
+                        size: 22, color: Colors.white),
                   ],
                 ),
               ),
@@ -104,21 +96,25 @@ class RecipeDetail extends StatelessWidget {
 
           SizedBox(height: 8),
 
-          // Titlu + review (dreapta)
+          // Titlu + Reviews
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
                 width: 0.7 * 315,
                 child: Text(
-                  'Spicy chicken burger with French fries',
+                  recipe.name,
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+
+              // 🔥 AICI — Reviews reale din API
               Text(
-                '(13k Reviews)',
+                recipe.reviews.isNotEmpty
+                    ? "(${recipe.reviews})"
+                    : "(No reviews)",
                 style: TextStyle(
                   fontSize: 12,
                   color: Colors.grey.shade600,

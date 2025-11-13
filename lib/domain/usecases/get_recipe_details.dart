@@ -1,4 +1,3 @@
-// domain/usecases/get_recipe_details_usecase.dart
 import '../../data/feed_repository.dart';
 import '../models/ingredient.dart';
 
@@ -7,7 +6,7 @@ class GetRecipeDetailsUseCase {
 
   GetRecipeDetailsUseCase(this.repository);
 
-  Future<List<Ingredient>> call(int id) async {
+  Future<Map<String, dynamic>> call(int id) async {
     return await repository.getRecipeDetails(id);
   }
 }

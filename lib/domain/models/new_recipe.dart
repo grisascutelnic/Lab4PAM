@@ -1,31 +1,47 @@
 class NewRecipe {
   final int id;
+
+  // --- Din feed ---
   final String name;
-  final String image;
-  final String authorImage;
-  final String author;
-  final double rating;
-  final String time;
+  double rating;
+  String time;            // <-- trebuie să fie modificabil!
+  String image;
+  String author;
+  String authorImage;
+
+  // --- Din /feed/details ---
+  String reviews;
+  String chefName;
+  String chefImage;
+  String chefLocation;
+  String serves;
+  String items;
 
   NewRecipe({
     required this.id,
     required this.name,
-    required this.image,
-    required this.authorImage,
-    required this.author,
     required this.rating,
     required this.time,
+    required this.image,
+    required this.author,
+    required this.authorImage,
+    this.reviews = "",
+    this.chefName = "",
+    this.chefImage = "",
+    this.chefLocation = "",
+    this.serves = "",
+    this.items = "",
   });
 
   factory NewRecipe.fromJson(Map<String, dynamic> json) {
     return NewRecipe(
-      id: json['id'] ?? 0,
-      name: json['name'] ?? 'Unknown',
-      image: json['image'] ?? '',
-      authorImage: json['author_image'] ?? '',
-      author: json['author'] ?? 'Unknown',
-      rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
-      time: json['time'] ?? '0 mins',
+      id: json['id'],
+      name: json['name'],
+      rating: (json['rating'] as num).toDouble(),
+      time: json['time'],
+      image: json['image'],
+      author: json['author'],
+      authorImage: json['author_image'],
     );
   }
 }

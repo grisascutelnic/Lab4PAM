@@ -11,9 +11,9 @@ class Ingredient {
 
   factory Ingredient.fromJson(Map<String, dynamic> json) {
     return Ingredient(
-      title: json['name'],
-      imagePath: json['icon'],
-      quantity: json['quantity'],
+      title: json['name'] ?? 'Unknown',
+      imagePath: json['icon'] ?? '',
+      quantity: json['quantity'] ?? '',
     );
   }
 }

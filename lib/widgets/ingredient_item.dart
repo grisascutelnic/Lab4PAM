@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class IngredientItem extends StatelessWidget {
-  final String imagePath;
+  final String imagePath; // URL
   final String title;
   final String quantity;
 
@@ -20,23 +20,22 @@ class IngredientItem extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        color: Color(0xFFD9D9D9), // sur deschis
+        color: Color(0xFFD9D9D9),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          // Imaginea ingredientului
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
+            child: Image.network(
               imagePath,
               width: 52,
               height: 52,
               fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Icon(Icons.error),
             ),
           ),
           SizedBox(width: 12),
-          // Titlu
           Expanded(
             child: Text(
               title,
@@ -47,13 +46,12 @@ class IngredientItem extends StatelessWidget {
               ),
             ),
           ),
-          // Cantitate
           Text(
             quantity,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: Color(0xFFA9A9A9), // sur mai deschis
+              color: Color(0xFFA9A9A9),
             ),
           ),
         ],
