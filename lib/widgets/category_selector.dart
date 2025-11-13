@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../screens/home_controller.dart';
+import '../presentation/controllers/home_controller.dart';
 
 class CategorySelector extends StatelessWidget {
   CategorySelector({super.key});

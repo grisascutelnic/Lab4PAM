@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'home_controller.dart';
-import '../widgets/new_recipe_card.dart';
-import '../widgets/recipe_card.dart';
-import '../widgets/category_selector.dart';
-import '../widgets/top_bar.dart';
-import '../widgets/search_bar.dart';
+import '../../data/feed_repository_impl.dart';
+import '../../widgets/category_selector.dart';
+import '../../widgets/new_recipe_card.dart';
+import '../../widgets/recipe_card.dart';
+import '../../widgets/search_bar.dart';
+import '../../widgets/top_bar.dart';
+import '../controllers/home_controller.dart';
+
 
 class HomeScreen extends StatelessWidget {
-  final HomeController controller = Get.put(HomeController());
-  //se instantiaza controller
+  final HomeController controller = Get.put(
+    HomeController(repository: FeedRepositoryImpl()),
+  );
+
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +22,7 @@ class HomeScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(left: 30, right: 30, top: 40),
           child: Obx(() {
-            if (controller.isLoading.value) { //se asteapta incarcarea jsonului
+            if (controller.isLoading.value) {
               return const Center(child: CircularProgressIndicator());
             }
 
@@ -31,7 +35,6 @@ class HomeScreen extends StatelessWidget {
                 SizedBox(height: 20),
                 CategorySelector(),
                 SizedBox(height: 20),
-
                 SizedBox(
                   height: 226,
                   child: ListView.builder(
@@ -39,20 +42,14 @@ class HomeScreen extends StatelessWidget {
                     clipBehavior: Clip.none,
                     padding: EdgeInsets.only(top: 50),
                     itemCount: controller.recipes.length,
-                    // datele JSON sunt deja obiecte Dart și sunt trimise către widgeturi pentru afișare
                     itemBuilder: (context, index) {
                       return RecipeCard(recipe: controller.recipes[index]);
                     },
                   ),
                 ),
-
                 SizedBox(height: 20),
-                Text(
-                  'New Recipes',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
+                Text('New Recipes', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                 SizedBox(height: 40),
-
                 SizedBox(
                   height: 95 + 60 / 2,
                   child: ListView.builder(

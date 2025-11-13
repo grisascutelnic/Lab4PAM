@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/new_recipe.dart';
-import '../screens/recipe_detail_page.dart';
+import '../domain/models/new_recipe.dart';
+import '../presentation/screens/recipe_detail_page.dart';
 
 String truncateTitle(String title, int maxLength) {
   if (title.length <= maxLength) return title;
@@ -16,7 +16,7 @@ class NewRecipeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const double cardWidth = 251;
     const double cardHeight = 95;
-    const double imageHeight = 60;
+    const double imageSize = 80; // 👈 IMAGINE ROTUNDĂ 80PX, CA ÎN DESIGN
 
     return GestureDetector(
       onTap: () {
@@ -28,7 +28,7 @@ class NewRecipeCard extends StatelessWidget {
       child: Container(
         width: cardWidth,
         height: cardHeight,
-        margin: EdgeInsets.only(bottom: 16),
+        margin: const EdgeInsets.only(bottom: 16),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
@@ -38,14 +38,21 @@ class NewRecipeCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 0))],
+                boxShadow: [
+                  BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 0)),
+                ],
               ),
-              padding: EdgeInsets.only(left: 12, right: 8, top: 12, bottom: 8),
+              padding: const EdgeInsets.only(left: 12, right: 8, top: 12, bottom: 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(truncateTitle(recipe.title, 17), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.grey.shade600)),
+                  Text(
+                    truncateTitle(recipe.name, 17),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.grey.shade600),
+                  ),
+
+                  // ⭐ stele
                   Row(
                     children: List.generate(5, (index) {
                       return Icon(
@@ -55,25 +62,39 @@ class NewRecipeCard extends StatelessWidget {
                       );
                     }),
                   ),
+
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
+                      // 👤 autor
                       Row(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.asset(recipe.userImage, width: 20, height: 20, fit: BoxFit.cover),
+                          ClipOval(
+                            child: Image.network(
+                              recipe.authorImage,
+                              width: 20,
+                              height: 20,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                           SizedBox(width: 4),
-                          Text('By ${recipe.userName}', style: TextStyle(fontSize: 12, color: Colors.grey.shade800)),
+                          Text(
+                            'By ${recipe.author}',
+                            style: TextStyle(fontSize: 12, color: Colors.grey.shade800),
+                          ),
                         ],
                       ),
-                      Spacer(), //adaugă spațiu flexibil între widget-uri
+
+                      Spacer(),
+
+                      // ⏱ timp
                       Row(
                         children: [
                           Image.asset('assets/images/time_icon.png', width: 17, height: 17),
                           SizedBox(width: 4),
-                          Text(recipe.time, style: TextStyle(fontSize: 12, color: Colors.grey.shade800)),
+                          Text(
+                            recipe.time,
+                            style: TextStyle(fontSize: 12, color: Colors.grey.shade800),
+                          ),
                         ],
                       ),
                     ],
@@ -81,14 +102,20 @@ class NewRecipeCard extends StatelessWidget {
                 ],
               ),
             ),
+
+            // 🔥 IMAGINEA ROTUNDĂ DIN DREAPTA
             Positioned(
-              top: -imageHeight / 2,
-              right: -8,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.asset(recipe.recipeImage, width: 110, height: 110, fit: BoxFit.cover),
+              top: -imageSize / 2,
+              right: -10,
+              child: ClipOval(
+                child: Image.network(
+                  recipe.image,
+                  width: imageSize,
+                  height: imageSize,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
+            )
           ],
         ),
       ),

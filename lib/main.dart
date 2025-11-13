@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart';
+import 'package:lab2varianta2/presentation/screens/home_screen.dart';
 import 'utils/constants.dart';
 
 void main() {

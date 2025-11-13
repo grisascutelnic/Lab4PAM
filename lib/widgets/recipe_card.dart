@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../models/recipe.dart';
-import '../screens/recipe_detail_page.dart';
-import '../models/new_recipe.dart';
+import '../domain/models/new_recipe.dart';
+import '../domain/models/recipe.dart';
+import '../presentation/screens/recipe_detail_page.dart';
 
 class RecipeCard extends StatelessWidget {
   final Recipe recipe;
@@ -12,34 +12,35 @@ class RecipeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const double cardWidth = 150;
     const double greyContainerHeight = 176;
-    const double imageHeight = 100;
-    final double cardHeight = greyContainerHeight + imageHeight / 2;
+    const double imageSize = 110; // 👈 IMAGINE MICĂ ROTUNDĂ DE 110PX
+    final double cardHeight = greyContainerHeight + imageSize / 2;
 
     return GestureDetector(
       onTap: () {
         final newRecipeEquivalent = NewRecipe(
-          title: recipe.title,
-          recipeImage: recipe.image,
-          userImage: 'assets/images/profile_placeholder.png',
-          userName: recipe.author,
+          id: recipe.id,
+          name: recipe.title,
+          image: recipe.image,
+          authorImage: 'assets/images/profile1.png',
+          author: recipe.author,
           rating: recipe.rating,
           time: '${recipe.time} mins',
         );
 
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => RecipeDetailPage(recipe: newRecipeEquivalent)), //deschide RecipeDetailPage peste pagina curentă
+          MaterialPageRoute(
+            builder: (context) => RecipeDetailPage(recipe: newRecipeEquivalent),
+          ),
         );
       },
       child: Container(
         width: cardWidth,
         height: cardHeight,
-        margin: EdgeInsets.only(right: 16),
-        child: Stack( //widget care permite suprapunerea mai multor copii
-          clipBehavior: Clip.none, //taie (clipping) widgeturile după o formă.
+        margin: const EdgeInsets.only(right: 16),
+        child: Stack(
+          clipBehavior: Clip.none,
           children: [
-
-            //containerul sur cu scrisul si iconita de salvare
             Positioned(
               bottom: 0,
               child: Container(
@@ -49,20 +50,38 @@ class RecipeCard extends StatelessWidget {
                   color: Colors.grey.shade200,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                padding: EdgeInsets.only(top: imageHeight / 2 + 8, left: 12, right: 12, bottom: 8),
+                padding: EdgeInsets.only(
+                  top: imageSize / 2 + 8,
+                  left: 12,
+                  right: 12,
+                  bottom: 8,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(recipe.title, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.grey.shade800), maxLines: 2, overflow: TextOverflow.ellipsis),
+                    Text(
+                      recipe.title,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.grey.shade800,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Time', style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
-                            Text('${recipe.time} Mins', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade800)),
+                            const Text('Time', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            Text(
+                              '${recipe.time} Mins',
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                            ),
                           ],
                         ),
                         Image.asset('assets/images/save_icon.png', width: 24, height: 24),
@@ -73,43 +92,44 @@ class RecipeCard extends StatelessWidget {
               ),
             ),
 
-            //imaginea rotunda
+            // 🔥 IMAGINE ROTUNDĂ MICĂ (110px)
             Positioned(
               top: -55,
-              left: (150 - 130) / 2,
+              left: (cardWidth - imageSize) / 2,
               child: Container(
-                width: 140,
-                height: 140,
-                decoration: BoxDecoration(shape: BoxShape.circle, image: DecorationImage(image: AssetImage(recipe.image), fit: BoxFit.cover)),
+                width: imageSize,
+                height: imageSize,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: NetworkImage(recipe.image),
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
             ),
 
-            //rating-ul
             Positioned(
               top: -25,
               right: 0,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Color(0xFFFFE1B3), // background galben pal
+                  color: const Color(0xFFFFE1B3),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.star, size: 13, color: Color(0xFFFFAD30)), // steluta portocalie
-                    SizedBox(width: 4),
+                    const Icon(Icons.star, size: 13, color: Color(0xFFFFAD30)),
+                    const SizedBox(width: 4),
                     Text(
-                      recipe.rating.toString(),
-                      style: TextStyle(
-                        color: Colors.black, // text negru
-                        fontSize: 12,
-                      ),
+                      recipe.rating.toStringAsFixed(1),
+                      style: const TextStyle(color: Colors.black, fontSize: 12),
                     ),
                   ],
                 ),
               ),
             ),
-
           ],
         ),
       ),
